@@ -1,179 +1,143 @@
-# Tejas Biryani Zone
+<div align="center">
 
-Full-stack restaurant ordering, kitchen (KOT) management, multi-role authentication, delivery tracking, Razorpay payment verification, catering/table bookings, and month-wise Excel/CSV ledger platform.
+<img src="./frontend/public/teja-favicon.png" alt="Tejas Biryani Zone" width="96" height="96" />
+
+# **Tejas Biryani Zone**
+
+### *Slow-cooked Vignana Nagar Dum & Donne Biryani — ordered, cooked, tracked & reconciled in one modern full-stack platform.*
+
+<p>
+  <a href="https://tejas-biriyani.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo on Vercel" /></a>
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
+  <img src="https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot 4.2.0" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Razorpay-Payments-0C2451?style=for-the-badge&logo=razorpay&logoColor=3395FF" alt="Razorpay" />
+</p>
+
+**[Live App](https://tejas-biriyani.vercel.app/)** · **[Screenshots](#-live-demo)** · **[Features](#-what-it-does)** · **[Architecture](#-architecture)** · **[Quick Start](#-quick-start)** · **[Backend Docs](./backend/README.md)** · **[Frontend Docs](./frontend/README.md)**
+
+</div>
 
 ---
 
-## Architecture & Tech Stack
+## Live Demo
 
-| Layer | Technology |
-| --- | --- |
-| **Backend** | Java 21, Spring Boot 4.2.0 (`spring-boot-starter-webmvc`, `data-jpa`, `validation`), Maven Wrapper |
-| **Database** | PostgreSQL (`org.postgresql:postgresql`) with Hibernate JPA |
-| **Payments** | Razorpay Java SDK (`1.4.6`) + webhook verification + cash-counter confirmation |
-| **Reporting** | Apache POI (`poi-ooxml 5.3.0`) for month-wise `.xlsx` and `.csv` ledger exports |
-| **Utilities** | Lombok (parent-managed `1.18.48`) |
-| **Frontend** | React 19, Vite 8, Tailwind CSS v4, Axios, Lucide React, Oxlint |
+<p align="center">
+  <b>Live Deployment:</b> <a href="https://tejas-biriyani.vercel.app/">https://tejas-biriyani.vercel.app/</a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./frontend/public/assets/Home.png" alt="Tejas Biryani Zone Home Page" /><br />
+      <sub><b>Home</b> — Poster-style hero, parallax & scroll reveals</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./frontend/public/assets/Menu.png" alt="Tejas Biryani Zone Menu Page" /><br />
+      <sub><b>Menu</b> — Torn-paper filters, 4-col grid & quick-view</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./frontend/public/assets/Reserve-a-table.png" alt="Tejas Biryani Zone Reserve a Table Page" /><br />
+      <sub><b>Reserve a Table</b> — Instant dine-in booking flow</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./frontend/public/assets/Catering.png" alt="Tejas Biryani Zone Catering Page" /><br />
+      <sub><b>Catering</b> — Party buckets & live cost estimator</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## What It Does
+
+| Experience | Highlights |
+| :--- | :--- |
+| **Customer Storefront** | Animated poster Home page, categorized Menu with search & `All / Veg / Non-Veg` filters, favorites (`localStorage`), and portion/spice quick-view modal |
+| **Cart & Checkout** | Server-side cart quoting, promo codes, live GPS reverse-geocoding, **Razorpay** checkout, UPI QR scanner/deep link, cash-counter orders & digital receipts |
+| **Live Order Tracking** | Lookup by order code or phone, 5-step delivery milestone timeline, and auto-polling rider GPS |
+| **Bookings** | Dedicated **Reserve a Table** and **Party Catering** pages with instant guest-count & package quotes |
+| **Admin & Owner Command Center** | Live order alerts, payment verification, manual walk-in cash bills, analytics, KOT board, handi status banner, **Excel/CSV** monthly ledger & menu manager |
+| **Delivery Rider Console** | Role-gated assigned orders list, live GPS broadcasting, test ping trigger & delivery stage updates |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["React 19 + Vite UI"] -->|"REST /api/* + Bearer Token"| API["Spring Boot 4.2 API"]
+    API -->|"Spring Data JPA"| DB[("PostgreSQL")]
+    API -->|"SDK + Webhook"| RZP["Razorpay Gateway"]
+    API -->|"Apache POI"| XLSX["Monthly .xlsx / .csv Exports"]
+```
 
 ```text
 tejas-biriyani-zone/
-├── backend/                          # Spring Boot REST API (com.tejasbiryani)
-│   ├── .env.example                  # Required env variable keys (template)
-│   ├── mvnw / mvnw.cmd / .mvn/       # Bundled Maven Wrapper (3.9.9)
-│   ├── pom.xml                       # Maven build & dependency config
+├── backend/                # Spring Boot REST API (com.tejasbiryani) -> backend/README.md
+│   ├── .env.example        # Strict env variable template (no hardcoded defaults)
+│   ├── .gitattributes      # Line endings for mvnw / mvnw.cmd
+│   ├── pom.xml             # Maven build & dependencies (Java 21, Spring Boot 4.2.0)
 │   └── src/
-│       ├── main/java/com/tejasbiryani/
-│       │   ├── config/               # CORS configuration & initial data seeder
-│       │   ├── controller/           # 12 REST controllers (/api/*)
-│       │   ├── dto/                  # Request/response DTOs per domain
-│       │   ├── entity/               # 12 JPA entities
-│       │   ├── exception/            # Custom exceptions & global handler
-│       │   ├── repository/           # 10 Spring Data JPA repositories
-│       │   ├── service/              # 11 domain services
-│       │   └── TejasBiryaniZoneApplication.java
-│       ├── main/resources/
-│       │   └── application.properties
-│       └── test/java/com/tejasbiryani/
-│           └── TejasBiryaniZoneApplicationTests.java
-└── frontend/                         # React + Vite client
-    ├── .env.example                  # Frontend env template
-    └── src/
-        ├── api/                      # Axios client + domain API modules
-        ├── components/               # Storefront, cart, tracker, owner & delivery portals
-        └── data/                     # Fallback menu data
+├── frontend/               # React + Vite web client -> frontend/README.md
+│   ├── .env.example        # API base URL template
+│   ├── public/assets/      # Live UI demo screenshots
+│   └── src/
+├── .gitattributes          # Repo-wide line-ending & binary rules
+├── .gitignore              # Secrets, IDE & build ignore rules
+└── README.md               # You are here
+```
+
+> **Dedicated Guides**
+> - **[`backend/README.md`](./backend/README.md)** — Package map, 12 JPA entities, complete REST API catalog, strict `.env` setup & Maven commands.
+> - **[`frontend/README.md`](./frontend/README.md)** — UI views & modals, design tokens, Axios API modules, typography, motion & Vite commands.
+
+---
+
+## Quick Start
+
+**Prerequisites:** Java `21` · Node.js `20+` · PostgreSQL (`tejas_biryani_db`)
+
+```powershell
+# 1. Backend API
+Copy-Item backend\.env.example backend\.env   # Fill values (do NOT wrap in quotes)
+cd backend
+.\mvnw.cmd test-compile
+.\mvnw.cmd spring-boot:run                    # Starts on SERVER_PORT (e.g. :8080)
+```
+
+```powershell
+# 2. Frontend Client
+Copy-Item frontend\.env.example frontend\.env # Optional if changing API URL
+cd frontend
+npm install
+npm run dev                                   # Starts on http://localhost:5173
 ```
 
 ---
 
-## Key Features
+## Roadmap
 
-- **Customer Ordering & Storefront:** Browse categorized menu items with variants, dynamic cart quoting, promo codes, order placement, order lookup (by ID, order code, or phone), receipts, repeat orders, and cancellations.
-- **Multi-Role Authentication:** Customer registration/login, saved addresses, token-based auth (`Bearer`), and dedicated owner/kitchen PIN verification.
-- **Kitchen Operations (KOT):** Live KOT queue, order prep status and ETA updates, handi availability banner, store hours management, and kitchen summary.
-- **Payments & Billing:** Razorpay order creation, signature verification, webhook handling, cash-counter confirmation, simulated test payments, refunds, and manual walk-in billing.
-- **Delivery Tracking:** Delivery boy roster, assigned orders feed, live rider location updates, delivery stage transitions, and customer tracking view.
-- **Live Alerts & Notifications:** Real-time order alerts feed, stored notifications, and read-status tracking.
-- **Catering & Table Reservations:** Catering cost estimator, booking requests/status workflow, and date-filtered table reservations.
-- **Monthly Ledger & Analytics:** Automatic order-to-ledger sync, monthly/yearly summaries, audit checks, owner dashboard KPIs, top items, payment breakdown, order-type analytics, and `.xlsx`/`.csv` exports.
-
----
-
-## Backend Domain Model (JPA Entities)
-
-| Entity | Purpose |
-| --- | --- |
-| `AppUser` | Customer, owner, kitchen, and delivery accounts with saved addresses |
-| `MenuItem` / `MenuVariant` | Catalog dishes, categories, availability flags, and portion pricing |
-| `ChargesConfig` | Configurable packaging, tax, and delivery fee rules |
-| `CustomerOrder` / `OrderItem` | Orders, status lifecycle, payment state, promo totals, and line items |
-| `KitchenOperationState` | Live handi status banner and store hours state |
-| `CateringBooking` | Event catering inquiries, guest counts, estimates, and approval status |
-| `TableReservation` | Dine-in table reservations by date and party size |
-| `RiderLocationHistory` | Timestamped rider coordinates for active delivery tracking |
-| `OrderNotification` | Owner/admin notification log and live alert feed entries |
-| `MonthlyLedgerEntry` | Denormalized month-wise accounting entries for reporting and exports |
-
----
-
-## Backend API Overview
-
-All endpoints are served under `/api`:
-
-| Module | Base Path | Key Endpoints |
-| --- | --- | --- |
-| **Auth** | `/api/auth` | `POST /register`, `POST /login`, `GET /me`, `POST /me/addresses`, `GET /users/delivery-boys` |
-| **Menu** | `/api/menu` | `GET /`, `GET /categories`, `GET /grouped`, `GET /test-item`, `GET /{id}`, `POST /`, `PUT /{id}`, `PATCH /{id}/availability`, `DELETE /{id}` |
-| **Cart & Charges** | `/api/cart` | `POST /quote`, `POST /validate`, `POST /apply-promo`, `GET /charges-config`, `PUT /charges-config`, `POST /quick-test-chocolate` |
-| **Orders** | `/api/orders` | `POST /`, `GET /`, `GET /months`, `GET /code/{orderCode}`, `GET /by-phone/{phone}`, `GET /{id}`, `PATCH /{id}/cancel`, `POST /{id}/repeat`, `GET /{id}/receipt`, `PATCH /{id}/delivery-stage`, `DELETE /{id}` |
-| **Billing** | `/api/billing` | `POST /manual-bills` |
-| **Payments** | `/api/payments` | `POST /razorpay/create-order`, `POST /razorpay/verify`, `POST /simulate-success`, `POST /cash-counter/confirm`, `GET /{orderId}/status`, `POST /{orderId}/refund`, `POST /webhook/razorpay`, `PATCH /{orderId}/verify` |
-| **Kitchen (KOT)** | `/api/kitchen` | `GET /queue`, `PATCH /orders/{id}/status`, `PATCH /orders/{id}/prep-time`, `GET/PUT /handi-status`, `GET/PUT /store-hours`, `GET /summary` |
-| **Delivery** | `/api/delivery` | `POST /orders/{orderId}/location`, `GET /orders/{orderId}/tracking`, `GET /my-orders` |
-| **Alerts** | `/api/alerts` | `GET /live-feed`, `GET /notifications`, `PATCH /{orderId}/read` |
-| **Bookings** | `/api/bookings` | `POST /catering/estimate`, `POST/GET /catering`, `PATCH /catering/{id}/status`, `POST/GET /tables`, `PATCH /tables/{id}/status`, `DELETE /tables/{id}` |
-| **Ledger** | `/api/ledger` | `GET /months`, `GET /month/{monthKey}`, `GET /month/{monthKey}/summary`, `GET /export/xlsx`, `GET /export/xlsx/{monthKey}`, `GET /export/csv/{monthKey}`, `POST /sync/{orderId}`, `GET /yearly/{year}`, `GET /audit-check` |
-| **Owner & Health** | `/api` | `POST /owner/auth/verify-pin`, `GET /owner/dashboard/overview`, `GET /owner/analytics/top-items`, `GET /owner/analytics/payment-breakdown`, `GET /owner/analytics/order-types`, `GET /owner/branch-info`, `GET /health` |
-
----
-
-## Prerequisites
-
-- **Java 21** (uses the bundled Maven Wrapper `mvnw` / `mvnw.cmd`)
-- **Node.js 20+** and `npm`
-- **PostgreSQL** running locally with a database named `tejas_biryani_db`
-
----
-
-## Backend Setup (`backend/`)
-
-1. Copy `backend/.env.example` to `backend/.env` and fill in your values (do **not** wrap values in quotes — Spring Boot loads it via `[.properties]` import):
-
-   ```powershell
-   Copy-Item backend\.env.example backend\.env
-   ```
-
-   `backend/.env` is gitignored and loaded automatically whether launched from `backend/` or the repo root. No hardcoded fallback values exist in `application.properties` or Java `@Value` annotations.
-
-2. Compile and start the backend:
-
-   ```powershell
-   cd backend
-   .\mvnw.cmd test-compile
-   .\mvnw.cmd spring-boot:run
-   ```
-
-### Required Backend Environment Variables (`backend/.env`)
-
-| Variable | Description |
-| --- | --- |
-| `SERVER_PORT` | HTTP port (e.g. `8080`) |
-| `DB_URL` | PostgreSQL JDBC URL |
-| `DB_USERNAME` | Database username |
-| `DB_PASSWORD` | Database password |
-| `JPA_DDL_AUTO` | Hibernate schema strategy (`update`, `validate`, etc.) |
-| `CORS_ALLOWED_ORIGINS` | Comma-separated allowed frontend origins |
-| `JWT_SECRET` | Signing secret for auth tokens |
-| `OWNER_PIN` | Owner portal PIN |
-| `KITCHEN_PIN` | Kitchen portal PIN |
-| `RAZORPAY_KEY_ID` | Razorpay API key ID |
-| `RAZORPAY_KEY_SECRET` | Razorpay API key secret |
-| `RAZORPAY_WEBHOOK_SECRET` | Razorpay webhook verification secret |
-| `OWNER_PHONE` / `ADMIN_PHONE` | Notification target phone numbers |
-| `BRANCH_NAME` / `BRANCH_ADDRESS` / `BRANCH_PHONE` / `BRANCH_GSTIN` | Restaurant branch metadata shown on receipts and dashboard |
-
----
-
-## Frontend Setup (`frontend/`)
-
-1. Copy `.env.example` to `.env` if you need to override the backend API URL:
-
-   ```powershell
-   Copy-Item frontend\.env.example frontend\.env
-   ```
-
-2. Install dependencies and run:
-
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-3. Lint and production build:
-
-   ```powershell
-   npm run lint
-   npm run build
-   ```
-
----
-
-## Development Status & Roadmap
-
-- [x] Refactor backend package structure (`com.example.demo` → `com.tejasbiryani`) and Maven coordinates (`tejas-biryani-zone-backend`)
-- [x] Remove hardcoded fallbacks and migrate backend configuration to strict `.env` / `.env.example`
+- [x] Refactor backend package (`com.example.demo` → `com.tejasbiryani`) and artifact (`tejas-biryani-zone-backend`)
+- [x] Migrate backend config to strict `.env` / `.env.example` with zero `${VAR:default}` fallbacks
 - [x] Align Lombok version with Spring Boot `4.2.0` (`1.18.48`)
-- [x] Consolidate frontend API client wrapper (`apiClient.js`)
-- [ ] Frontend feature development, UX polish, and lint warning cleanup
-- [ ] Expand automated backend unit/integration test coverage
-- [ ] Add production deployment configuration (Docker / CI)
+- [x] Add root & backend `.gitattributes` and remove stale Gradle references
+- [x] Launch unified light editorial UI across Home, Menu, Reserve a Table, Catering, Cart, Tracker, Auth, Owner & Rider portals
+- [ ] Restyle `CustomerAccountModal` to match the light brand theme
+- [ ] Clean up remaining 8 pre-existing `oxlint` warnings
+- [ ] Expand automated backend test coverage & add Docker / CI workflow
+
+---
+
+<div align="center">
+
+**No. 35, 8th Cross, Vignana Nagar, Bengaluru — 560075**
+
+<sub>Crafted with care for <b>Tejas Biryani Zone</b> · *True love = Biryani*</sub>
+
+</div>
